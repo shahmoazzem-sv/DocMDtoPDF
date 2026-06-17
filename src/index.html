@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Doc PD Maker</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="homeView" class="home-view">
+        <div class="brand-line">
+          <span class="badge">DOC PD MAKER</span>
+          <span class="status-light"></span>
+        </div>
+        <div class="home-grid">
+          <div class="intro-panel">
+            <h1>Previous work</h1>
+            <div id="projectList" class="project-list"></div>
+          </div>
+          <aside class="new-panel">
+            <button id="newProjectBtn" class="primary-btn">New project</button>
+            <div id="formatChoices" class="format-choices" hidden>
+              <button class="format-btn disabled" disabled>.txt to pdf</button>
+              <button id="mdToPdfBtn" class="format-btn">.md to pdf</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="editorView" class="editor-view" hidden>
+        <header class="topbar">
+          <button id="backBtn" class="ghost-btn">Back</button>
+          <input id="projectTitle" class="project-title" aria-label="Project name" />
+          <div class="topbar-actions">
+            <button id="saveProjectBtn" class="ghost-btn">Save</button>
+            <button id="makePdfBtn" class="primary-btn">Make PDF</button>
+            <button id="openPdfBtn" class="ghost-btn" disabled>View PDF</button>
+          </div>
+        </header>
+
+        <div class="workspace">
+          <aside class="doc-rail">
+            <div class="rail-actions">
+              <button id="addDocBtn" class="small-btn">Add doc</button>
+              <button id="importDocBtn" class="small-btn">Import .md</button>
+            </div>
+            <div id="docList" class="doc-list"></div>
+          </aside>
+
+          <section class="editor-panel">
+            <div class="editor-head">
+              <input id="docTitle" class="doc-title" aria-label="Document title" />
+              <button id="removeDocBtn" class="danger-btn">Remove doc</button>
+            </div>
+            <textarea id="docEditor" spellcheck="true"></textarea>
+          </section>
+
+          <section class="preview-panel">
+            <div class="preview-head">
+              <span>Preview</span>
+              <span id="saveState" class="save-state">Saved</span>
+            </div>
+            <article id="preview" class="preview"></article>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="../node_modules/marked/lib/marked.umd.js"></script>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

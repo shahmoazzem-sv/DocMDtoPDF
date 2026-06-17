@@ -1,0 +1,31 @@
+{
+  "name": "doc-md-to-pdf",
+  "version": "0.1.0",
+  "description": "Retro markdown document maker for combining docs into PDFs.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64 -p never"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "marked": "^18.0.5"
+  },
+  "build": {
+    "appId": "com.docmaker.pdf",
+    "productName": "Doc PD Maker",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable"
+    }
+  }
+}
